@@ -16,19 +16,6 @@ android {
         versionName = "0.1.0"
     }
 
-    signingConfigs {
-        create("debugConfig") {
-            storeFile = file("${rootDir}/debug.keystore")
-            storePassword = "android"
-            keyAlias = "androiddebugkey"
-            keyPassword = "android"
-        }
-    }
-    buildTypes {
-        debug {
-            signingConfig = signingConfigs.getByName("debugConfig")
-        }
-    }
 
     buildFeatures {
         compose = true
@@ -57,8 +44,8 @@ dependencies {
     implementation("androidx.compose.material:material-icons-extended")
     implementation("androidx.datastore:datastore-preferences:1.1.2")
     implementation("androidx.navigation:navigation-compose:2.8.9")
-    // Google Mobile Ads SDK (Legacy) 25.6.0 — official latest
-    implementation("com.google.android.gms:play-services-ads:25.6.0")
+    // Google Mobile Ads SDK (Legacy) 24.9.0 — last 24.x; 25.6.0 requires Kotlin 2.4 metadata
+    implementation("com.google.android.gms:play-services-ads:24.9.0")
     debugImplementation("androidx.compose.ui:ui-tooling")
     testImplementation("junit:junit:4.13.2")
     androidTestImplementation("androidx.compose.ui:ui-test-junit4")
