@@ -62,7 +62,6 @@ import com.weapon.simulator.model.ThemeCardPanelRaised
 import com.weapon.simulator.model.ThemeDarkBg
 import com.weapon.simulator.model.TextMuted
 import com.weapon.simulator.model.catalogItems
-import com.google.android.gms.ads.MobileAds
 import com.weapon.simulator.ui.AdMobBannerAd
 import com.weapon.simulator.ui.CatalogScreen
 import com.weapon.simulator.ui.GalleryScreen
@@ -75,27 +74,17 @@ import com.weapon.simulator.ui.SettingsScreen
 typealias Section = com.weapon.simulator.model.Section
 
 class MainActivity : ComponentActivity() {
-
-    // True once the Google Mobile Ads SDK finished initializing.
-    private val adsInitializedState = mutableStateOf(false)
-
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
-        // Initialize the Ads SDK once at app launch (background thread, per official guide).
-        Thread {
-            MobileAds.initialize(this) {
-                adsInitializedState.value = true
-            }
-        }.start()
         setContent {
-            WeaponSimulatorApp(adsInitialized = adsInitializedState.value)
+            WeaponSimulatorApp()
         }
     }
 }
 
 @Composable
-private fun WeaponSimulatorApp(adsInitialized: Boolean) {
+private fun WeaponSimulatorApp() {
     val context = LocalContext.current
     val prefs = remember(context) { context.getSharedPreferences("weapon_sim_prefs", Context.MODE_PRIVATE) }
 
@@ -331,7 +320,7 @@ private fun WeaponSimulatorApp(adsInitialized: Boolean) {
             }
             // Bottom anchored adaptive banner (hidden during splash).
             if (!showSplash) {
-                AdMobBannerAd(adsInitialized = adsInitialized)
+                AdMobBannerAd(adsInitialized = true)
             }
           }
         }
