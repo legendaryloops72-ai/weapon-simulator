@@ -12,7 +12,7 @@ android {
         applicationId = "com.simulator.weaponbarber"
         minSdk = 24
         targetSdk = 36
-        versionCode = 3
+        versionCode = 4
         versionName = "0.1.0"
     }
 
@@ -54,6 +54,8 @@ dependencies {
     implementation("androidx.compose.material:material-icons-extended")
     implementation("androidx.datastore:datastore-preferences:1.1.2")
     implementation("androidx.navigation:navigation-compose:2.8.9")
+    // Google Mobile Ads SDK (Legacy) 25.6.0 — official latest
+    implementation("com.google.android.gms:play-services-ads:25.6.0")
     debugImplementation("androidx.compose.ui:ui-tooling")
     testImplementation("junit:junit:4.13.2")
     androidTestImplementation("androidx.compose.ui:ui-test-junit4")
