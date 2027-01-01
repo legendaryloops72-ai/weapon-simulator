@@ -43,7 +43,7 @@ class AppOpenAdManager(private val context: Context) {
             context,
             adUnitId,
             AdRequest.Builder().build(),
-            object : AppOpenAdLoadCallback() {
+            object : AppOpenAd.AppOpenAdLoadCallback() {
                 override fun onAdLoaded(ad: AppOpenAd) {
                     Log.d(TAG, "App open ad loaded.")
                     appOpenAd = ad

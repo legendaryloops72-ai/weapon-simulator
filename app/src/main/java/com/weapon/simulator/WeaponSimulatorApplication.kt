@@ -29,7 +29,7 @@ class WeaponSimulatorApplication :
     private var currentActivity: Activity? = null
 
     override fun onCreate() {
-        super.onCreate()
+        super<Application>.onCreate()
         registerActivityLifecycleCallbacks(this)
 
         ProcessLifecycleOwner.get().lifecycle.addObserver(this)
@@ -46,7 +46,7 @@ class WeaponSimulatorApplication :
     }
 
     override fun onStart(owner: LifecycleOwner) {
-        super.onStart(owner)
+        super<DefaultLifecycleObserver>.onStart(owner)
         // App moved to foreground (cold start or return from background).
         currentActivity?.let { activity ->
             appOpenAdManager.showAdIfAvailable(activity) {}
