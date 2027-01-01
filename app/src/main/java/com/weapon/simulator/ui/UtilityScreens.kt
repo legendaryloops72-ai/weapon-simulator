@@ -114,7 +114,7 @@ fun SettingsScreen(
         modifier = Modifier.fillMaxSize(),
         color = ThemeDarkBg
     ) {
-        BoxWithConstraints(modifier = Modifier.fillMaxSize()) {
+        Box(modifier = Modifier.fillMaxSize()) {
         Column(
             modifier = Modifier
                 .widthIn(max = ResponsiveLayoutPolicy.MaxSingleColumnWidthDp.dp)
@@ -643,7 +643,7 @@ fun PremiumScreen(onBack: () -> Unit) {
         modifier = Modifier.fillMaxSize(),
         color = ThemeDarkBg
     ) {
-        BoxWithConstraints(modifier = Modifier.fillMaxSize()) {
+        Box(modifier = Modifier.fillMaxSize()) {
         Column(
             modifier = Modifier
                 .widthIn(max = ResponsiveLayoutPolicy.MaxSingleColumnWidthDp.dp)
